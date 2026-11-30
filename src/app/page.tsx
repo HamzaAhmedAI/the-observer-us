@@ -12,7 +12,7 @@ import { getArticles, getCategories } from '@/lib/cms'
 import { logger } from '@/lib/logger'
 import type { Article, Category } from '@/types/article'
 
-export const revalidate = 300
+export const revalidate = 3600
 
 async function getCategoryArticles(category: Category) {
   const articles = await getArticles({ category: category.slug, limit: 3 }).catch(

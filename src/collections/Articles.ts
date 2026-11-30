@@ -36,6 +36,9 @@ export const Articles: CollectionConfig = {
     afterChange: [
       async ({ doc, previousDoc, req }) => {
         try {
+          // Batched view-count flushes pass this flag: a counter bump
+          // is not a publish and must not churn caches or pings.
+          if (req.context?.skipPublishHook) return doc
           if (doc?._status !== 'published') return doc
           const baseUrl =
             process.env.CMS_API_URL ??

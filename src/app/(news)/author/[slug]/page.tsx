@@ -13,7 +13,7 @@ import { getAuthorBySlug, getArticlesByAuthor } from '@/lib/cms'
 import type { Article } from '@/types/article'
 import { SITE_NAME, SITE_URL } from '@/lib/seo'
 
-export const revalidate = 600
+export const revalidate = 3600
 
 interface Props {
   params: Promise<{ slug: string }>

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 }
 
 // Cache the rendered page for 10 minutes at the edge.
-export const revalidate = 600
+export const revalidate = 3600
 
 export default async function SitemapPage() {
   const articles = await getArticles({ limit: 100 })

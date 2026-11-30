@@ -10,10 +10,12 @@ import { SITE_URL } from '@/lib/seo'
 import { NAV_CATEGORIES } from '@/lib/nav'
 import { getArticles } from '@/lib/cms'
 
-// Render on every request, like the news sitemap: a static build-time
-// snapshot goes stale the moment a new article publishes (the cron
-// publishes twice a day, no rebuild in between).
-export const dynamic = 'force-dynamic'
+// ISR with a 1-hour window: crawlers hit this constantly, and a
+// force-dynamic render meant a DB query on every hit (Neon compute
+// quota). New articles appear within the hour; the publish flow
+// pings IndexNow with the URL directly, so discovery does not wait
+// on this file.
+export const revalidate = 3600
 
 const STATIC_PAGES: Array<{ path: string; priority: string; changefreq: string }> = [
   { path: '/', priority: '1.0', changefreq: 'hourly' },

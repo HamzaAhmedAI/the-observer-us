@@ -5,6 +5,10 @@
 import { getArticles } from '@/lib/cms'
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/seo'
 
+// ISR: regenerate at most every 10 minutes instead of querying the
+// DB on every feed-reader hit (Neon compute quota).
+export const revalidate = 600
+
 const LOGO_URL = `${SITE_URL}/logo.png`
 
 export async function GET() {

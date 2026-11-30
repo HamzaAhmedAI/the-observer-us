@@ -8,6 +8,10 @@
 import { getArticles } from '@/lib/cms'
 import { SITE_URL } from '@/lib/seo'
 
+// ISR: regenerate at most every 10 minutes instead of querying the
+// DB on every crawler hit (Neon compute quota).
+export const revalidate = 600
+
 const NEWS_WINDOW_MS = 48 * 60 * 60 * 1000 // 48 hours
 
 export async function GET() {

@@ -12,7 +12,7 @@ import type { Category } from '@/types/article'
 // REVALIDATE_CATEGORY = 600 (inlined for Next.js 16 compatibility)
 import type { Metadata } from 'next'
 
-export const revalidate = 600
+export const revalidate = 3600
 
 // The 5 nav categories are the site's fixed structure (single source of
 // truth in lib/nav.ts). The CMS carries the same categories once seeded,
