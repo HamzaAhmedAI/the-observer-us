@@ -17,6 +17,7 @@ const FOOTER_LINKS = [
   { label: 'Terms of Service', href: '/terms' },
   { label: 'Advertise', href: '/advertise' },
   { label: 'Careers', href: '/careers' },
+  { label: 'Sitemap', href: '/sitemap' },
 ]
 
 export function Footer() {

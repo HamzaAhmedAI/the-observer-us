@@ -11,7 +11,7 @@ import { SITE_NAME } from '@/lib/seo'
 export const metadata: Metadata = {
   title: `About Us — ${SITE_NAME}`,
   description:
-    'The Observer US is an independent, AI-assisted newsroom covering Home & Wallet Protection: US home costs, bills and insurance, household recalls, home scams, data breaches, and off-grid preparedness — what happened, who is affected, and what to do next.',
+    'The Observer US is an independent, AI-assisted newsroom covering Home & Wallet Protection: home costs, bills and insurance, recalls, scams and data breaches.',
   alternates: { canonical: '/about' },
   robots: { index: true, follow: true },
 }

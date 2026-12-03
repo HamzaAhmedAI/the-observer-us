@@ -12,9 +12,9 @@ import { KitCalculator } from './KitCalculator'
 import { SITE_NAME, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: '72-Hour Emergency Kit Calculator — How Much Water and Food to Store',
+  title: '72-Hour Kit Calculator: Water & Food',
   description:
-    'Work out exactly how much water and food your household needs for 72 hours — or 7, 10 or 14 days — from official guidance, then tick off the full kit checklist: radio, batteries, cash, documents and more.',
+    'Work out how much water and food your household needs for 72 hours to 14 days, from official guidance — then tick off the full emergency kit checklist.',
   alternates: { canonical: '/tools/72-hour-kit' },
   openGraph: {
     title: '72-Hour Emergency Kit Calculator',

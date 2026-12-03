@@ -2,14 +2,14 @@ import type { Metadata } from 'next'
 
 export const SITE_NAME = 'The Observer US'
 export const SITE_DESCRIPTION =
-  'Protect your home. Protect your wallet. Practical US guides and news on home costs, bills, recalls, scams, data breaches, and off-grid preparedness — what happened, who is affected, and what to do next.'
+  'Protect your home. Protect your wallet. Plain-English US guides on home costs, insurance, recalls, scams, data breaches and emergency preparedness.'
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.SITE_URL ?? 'https://theobserverus.com'
 export const SITE_TWITTER = '@ObserverUS'
 
 export const DEFAULT_METADATA: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_NAME,
+    default: `${SITE_NAME} — Home & Wallet Protection`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,

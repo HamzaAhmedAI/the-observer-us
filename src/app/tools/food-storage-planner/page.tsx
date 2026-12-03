@@ -12,9 +12,9 @@ import { FoodStorageCalculator } from './FoodStorageCalculator'
 import { SITE_NAME, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Food Storage Planner — How Much Food and Water to Store at Home',
+  title: 'Food Storage Planner: How Much to Store',
   description:
-    'Work out exactly how much water, food and calories your household needs for 3, 7, 14 or 30 days — from Ready.gov, CDC and Utah State University Extension guidance — then tick off the shopping checklist.',
+    'Work out how much water, food and calories your household needs for 3 to 30 days — from Ready.gov and CDC guidance — then tick off the shopping list.',
   alternates: { canonical: '/tools/food-storage-planner' },
   openGraph: {
     title: 'Food Storage Planner',

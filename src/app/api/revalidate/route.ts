@@ -5,7 +5,7 @@
    ============================================================ */
 
 import { NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { logger } from '@/lib/logger'
 
 const REVALIDATION_SECRET = process.env.REVALIDATION_SECRET ?? ''
@@ -41,6 +41,10 @@ export async function POST(request: Request) {
     // Also revalidate the category feed and homepage
     revalidatePath(`/${category}`)
     revalidatePath('/')
+
+    // Bust the data cache used by dynamic pages (category feeds)
+    revalidateTag('articles', 'max')
+    revalidateTag('categories', 'max')
 
     return NextResponse.json({
       success: true,

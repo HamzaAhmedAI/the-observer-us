@@ -12,7 +12,7 @@ import { SITE_NAME } from '@/lib/seo'
 export const metadata: Metadata = {
   title: `Affiliate Disclosure — ${SITE_NAME}`,
   description:
-    'How The Observer US earns money: some guides contain affiliate links. We may earn a commission if you buy through them, at no extra cost to you — and it never affects what we recommend.',
+    'How The Observer US earns money: some guides contain affiliate links. We may earn a commission at no extra cost to you — never affecting our picks.',
   alternates: { canonical: '/affiliate-disclosure' },
   robots: { index: true, follow: true },
 }

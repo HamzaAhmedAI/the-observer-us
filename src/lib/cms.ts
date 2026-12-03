@@ -8,6 +8,7 @@
    ============================================================ */
 
 import type { Article, Author, Category, Media, PaginatedResponse } from '@/types/article'
+import { unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { NAV_CATEGORIES } from '@/lib/nav'
@@ -167,7 +168,7 @@ function normalizeArticle<T extends Article>(a: T): T | null {
 }
 
 // ─── Article Operations ──────────────────────────────────────
-export async function getArticles(options?: {
+async function getArticlesUncached(options?: {
   category?: string
   limit?: number
   page?: number
@@ -211,6 +212,14 @@ export async function getArticles(options?: {
     hasMore: result.hasNextPage,
   }
 }
+
+// Cached wrapper: category pages are dynamic (searchParams), so without a
+// data cache every hit runs full Payload queries against Neon (~3.5s).
+// Invalidated by tag from /api/revalidate on every publish.
+export const getArticles = unstable_cache(getArticlesUncached, ['articles-list'], {
+  revalidate: 3600,
+  tags: ['articles'],
+})
 
 export async function getArticleBySlug(
   category: string,
@@ -327,7 +336,7 @@ export async function getBreakingArticles(limit = 1): Promise<Article[]> {
   }
 }
 
-export async function getCategories(): Promise<Category[]> {
+async function getCategoriesUncached(): Promise<Category[]> {
   if (USE_MOCK) {
     return getMockCategories()
   }
@@ -345,6 +354,11 @@ export async function getCategories(): Promise<Category[]> {
     return []
   }
 }
+
+export const getCategories = unstable_cache(getCategoriesUncached, ['categories-list'], {
+  revalidate: 3600,
+  tags: ['categories'],
+})
 
 // ─── Author Operations ──────────────────────────────────────
 export async function getAuthorBySlug(slug: string): Promise<Author | null> {

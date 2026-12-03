@@ -54,6 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${cat?.name ?? category} News`,
     description: cat?.description ?? `Latest ${cat?.name ?? category} news, analysis, and breaking stories.`,
+    alternates: { canonical: `/${category}` },
   }
 }
 

@@ -12,7 +12,7 @@ import { SITE_NAME } from '@/lib/seo'
 export const metadata: Metadata = {
   title: `Tools & Calculators — ${SITE_NAME}`,
   description:
-    'Practical tools for protecting your home and wallet: work out what your household needs, what it costs, and what to do next — with official sources behind every number.',
+    'Practical tools for protecting your home and wallet: what your household needs, what it costs, and what to do next — official sources behind every number.',
   alternates: { canonical: '/tools' },
   robots: { index: true, follow: true },
 }

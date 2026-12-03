@@ -11,7 +11,7 @@ import { SITE_NAME } from '@/lib/seo'
 export const metadata: Metadata = {
   title: `Cookie Policy — ${SITE_NAME}`,
   description:
-    'How The Observer US uses cookies: first-party functional cookies, plus Google Analytics 4 cookies when analytics is enabled. No third-party advertising or cross-site tracking cookies.',
+    'How The Observer US uses cookies: first-party functional cookies plus Google Analytics 4 when enabled. No cross-site tracking cookies.',
   alternates: { canonical: '/cookies' },
   robots: { index: true, follow: true },
 }

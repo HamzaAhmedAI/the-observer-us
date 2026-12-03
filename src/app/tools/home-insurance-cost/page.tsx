@@ -13,9 +13,9 @@ import { InsuranceCalculator } from './InsuranceCalculator'
 import { SITE_NAME, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Home Insurance Cost Calculator — Estimate Your Premium in 60 Seconds',
+  title: 'Home Insurance Cost Calculator',
   description:
-    'Estimate what home insurance should cost for your house: replacement cost, dwelling coverage, and an annual premium range — built from Census rebuild costs and published industry rates, with the math shown.',
+    'Estimate what home insurance should cost for your house: replacement cost, coverage and a premium range from published rates — with the math shown.',
   alternates: { canonical: '/tools/home-insurance-cost' },
   openGraph: {
     title: 'Home Insurance Cost Calculator',

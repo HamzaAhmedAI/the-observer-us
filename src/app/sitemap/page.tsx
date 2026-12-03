@@ -12,7 +12,8 @@ import { SITE_NAME, SITE_DESCRIPTION } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: `Sitemap — ${SITE_NAME}`,
-  description: `Browse all published articles on ${SITE_NAME}.`,
+  description: `Browse every published article on ${SITE_NAME} — home costs, bills and insurance, recalls, home scams, breach actions and emergency preparedness.`,
+  alternates: { canonical: '/sitemap' },
   robots: { index: true, follow: true },
 }
 

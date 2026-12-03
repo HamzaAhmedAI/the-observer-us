@@ -8,6 +8,23 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
 export function middleware(request: NextRequest) {
+  // ─── Canonical host redirects ───
+  // All four variants (http/https × www/apex) used to serve 200.
+  // Force https + apex for the production host only; localhost/dev unaffected.
+  const host = request.headers.get('host') ?? ''
+  if (host === 'theobserverus.com' || host === 'www.theobserverus.com') {
+    const proto =
+      request.headers.get('x-forwarded-proto') ??
+      request.nextUrl.protocol.replace(':', '')
+    if (host.startsWith('www.') || proto === 'http') {
+      const url = request.nextUrl.clone()
+      url.protocol = 'https:'
+      url.host = 'theobserverus.com'
+      url.port = ''
+      return NextResponse.redirect(url, 301)
+    }
+  }
+
   const response = NextResponse.next()
 
   // ─── Security Headers ────────────────────────────────

@@ -15,7 +15,7 @@ import { SITE_NAME } from '@/lib/seo'
 export const metadata: Metadata = {
   title: `Privacy Policy — ${SITE_NAME}`,
   description:
-    'How The Observer US collects, uses, and protects your data. First-party analytics plus Google Analytics 4, Google AdSense advertising with third-party cookies, and we never sell your data.',
+    'How The Observer US collects, uses and protects your data: first-party analytics, Google Analytics 4 and AdSense cookies. We never sell your data.',
   alternates: { canonical: '/privacy' },
   robots: { index: true, follow: true },
 }
